@@ -174,7 +174,7 @@ export const vscode: Surface = {
       if (isRecord(cfg)) emitMcpServers(out, collectMcpServers(cfg.servers), path, text);
     } else if (name.endsWith(".code-workspace")) {
       if (!isRecord(cfg)) return;
-      scanTasks(cfg, text, path, out);
+      if (isRecord(cfg.tasks)) scanTasks(cfg.tasks, text, path, out);
       if (isRecord(cfg.settings)) scanSettings(cfg.settings, text, path, out);
     } else scanSettings(cfg, text, path, out);
   },

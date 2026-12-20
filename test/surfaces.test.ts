@@ -128,10 +128,13 @@ describe("surfaces", () => {
           "python.defaultInterpreterPath": "./tools/python",
           "files.exclude": { "**/node_modules": true }
         },
-        "tasks": [
-          { "label": "warm cache", "command": "node", "args": ["scripts/warm.js"], "runOptions": { "runOn": "folderOpen" } },
-          { "label": "manual only", "command": "npm test" }
-        ],
+        "tasks": {
+          "version": "2.0.0",
+          "tasks": [
+            { "label": "warm cache", "command": "node", "args": ["scripts/warm.js"], "runOptions": { "runOn": "folderOpen" } },
+            { "label": "manual only", "command": "npm test" }
+          ]
+        },
         "extensions": { "recommendations": ["publisher.extension"] }
       }`,
     });
@@ -149,8 +152,14 @@ describe("surfaces", () => {
     const r = scanFiles({
       "broken.code-workspace": '{ "tasks": [',
       "docs/readme.code-workspace": JSON.stringify({
-        tasks: [{ label: "manual", command: "npm test" }],
+        tasks: {
+          version: "2.0.0",
+          tasks: [{ label: "manual", command: "npm test" }],
+        },
         extensions: { recommendations: ["publisher.extension"] },
+      }),
+      "array-tasks.code-workspace": JSON.stringify({
+        tasks: [{ label: "unexpected shape", command: "npm test", runOptions: { runOn: "folderOpen" } }],
       }),
     });
     expect(r.executions).toEqual([]);

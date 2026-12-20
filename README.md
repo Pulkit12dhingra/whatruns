@@ -122,25 +122,25 @@ Exit codes: `0` ok, `1` findings at or above `--fail-on`, `2` usage or runtime e
 
 ### Rules
 
-| Rule                      | Severity        | Catches                                                                                                             |
-| ------------------------- | --------------- | ------------------------------------------------------------------------------------------------------------------- |
-| `pipe-to-shell`           | critical        | `curl … \| sh`, `bash <(curl …)`, `iex (iwr …)`                                                                     |
-| `credential-access`       | high → critical | reads `~/.ssh`, `~/.aws`, `.npmrc`, agent auth files, or dumps env vars; critical when combined with network access |
-| `obfuscated-command`      | high            | `base64 -d`, `powershell -enc`, `eval(Buffer.from(…,'base64'))`, long encoded blobs                                 |
-| `destructive-command`     | high            | `rm -rf ~`, raw disk writes, fork bombs                                                                             |
-| `persistence`             | high            | edits shell rc files, cron, launch agents, autoruns, `core.hooksPath`, `authorized_keys`                            |
-| `network-access`          | medium          | downloads or uploads (high for raw IP addresses)                                                                    |
-| `unpinned-package`        | medium          | `npx -y pkg`, `uvx pkg`, `pipx run`, `bunx`, `pnpm dlx` without an exact version                                    |
-| `hardcoded-secret`        | high            | GitHub, GitLab, Anthropic, OpenAI, AWS, Google, Slack and npm tokens; private keys                                  |
-| `invisible-unicode`       | high → critical | Unicode tag characters (decoded for you), bidi overrides, zero-width characters in instructions or commands         |
-| `hidden-instructions`     | medium          | HTML comments in instruction files that give the agent orders                                                       |
-| `env-override`            | high            | `*_BASE_URL`, proxies, `NODE_OPTIONS`, `LD_PRELOAD`, `PATH`, disabled TLS in agent/terminal env                     |
-| `permission-bypass`       | high            | `bypassPermissions`, Codex `danger-full-access` + `never`, VS Code `chat.tools.autoApprove`                         |
-| `permission-wildcard`     | medium          | `Bash`, `Bash(*)` and similar pre-approvals                                                                         |
-| `auto-approve-mcp`        | medium          | `enableAllProjectMcpServers: true`                                                                                  |
-| `privileged-container`    | high            | `--privileged`, host network/PID, Docker socket or home directory mounts                                            |
-| `executable-path-setting` | medium          | editor settings that point an interpreter, linter or language server at a repo binary                               |
-| `nested-git-repo`         | high → critical | nested `.git` directories and committed bare repositories (critical with hooks or `fsmonitor`)                      |
+| Rule                      | Severity        | Catches                                                                                                                                                                   |
+| ------------------------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pipe-to-shell`           | critical        | `curl … \| sh`, `bash <(curl …)`, `iex (iwr …)`                                                                                                                           |
+| `credential-access`       | high → critical | reads `~/.ssh`, `~/.aws`, `.npmrc`, agent auth files, or dumps env vars; critical when combined with network access                                                       |
+| `obfuscated-command`      | high            | `base64 -d`, `powershell -enc`, `eval(Buffer.from(…,'base64'))`, long encoded blobs                                                                                       |
+| `destructive-command`     | high            | `rm -rf ~`, raw disk writes, fork bombs                                                                                                                                   |
+| `persistence`             | high            | edits shell rc files, cron, launch agents, autoruns, `core.hooksPath`, `authorized_keys`                                                                                  |
+| `network-access`          | medium          | downloads or uploads (high for raw IP addresses)                                                                                                                          |
+| `unpinned-package`        | medium          | `npx -y pkg`, `uvx pkg`, `pipx run`, `bunx`, `pnpm dlx` without an exact version                                                                                          |
+| `hardcoded-secret`        | high            | GitHub, GitLab, Anthropic, OpenAI, AWS, Google, Slack and npm tokens; private keys                                                                                        |
+| `invisible-unicode`       | high → critical | Unicode tag characters (decoded for you), bidi overrides, zero-width characters in instructions or commands                                                               |
+| `hidden-instructions`     | medium          | HTML comments in instruction files that give the agent orders                                                                                                             |
+| `env-override`            | high            | `*_BASE_URL`, proxies, `NODE_OPTIONS`, `LD_PRELOAD`, `PATH`, disabled TLS in agent/terminal env                                                                           |
+| `permission-bypass`       | high            | `bypassPermissions`, Codex `danger-full-access` + `never`, VS Code `chat.tools.autoApprove`                                                                               |
+| `permission-wildcard`     | medium          | `Bash`, `Bash(*)` and similar pre-approvals                                                                                                                               |
+| `auto-approve-mcp`        | medium          | `enableAllProjectMcpServers: true`                                                                                                                                        |
+| `privileged-container`    | high            | `--privileged`, host network/PID, Docker socket or home directory mounts                                                                                                  |
+| `executable-path-setting` | medium          | editor settings that point an interpreter, linter or language server at a repo binary; relative paths in `.code-workspace` files resolve from the workspace file's folder |
+| `nested-git-repo`         | high → critical | nested `.git` directories and committed bare repositories (critical with hooks or `fsmonitor`)                                                                            |
 
 Run `whatruns rules` for descriptions and fixes.
 
