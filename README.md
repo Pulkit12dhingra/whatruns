@@ -129,6 +129,7 @@ Exit codes: `0` ok, `1` findings at or above `--fail-on`, `2` usage or runtime e
 | `obfuscated-command`      | high            | `base64 -d`, `powershell -enc`, `eval(Buffer.from(…,'base64'))`, long encoded blobs                                 |
 | `destructive-command`     | high            | `rm -rf ~`, raw disk writes, fork bombs                                                                             |
 | `persistence`             | high            | edits shell rc files, cron, launch agents, autoruns, `core.hooksPath`, `authorized_keys`                            |
+| `uses-sudo`               | medium          | `sudo`, `doas`, `pkexec`, `su -c`, `runas`, `Start-Process -Verb RunAs`                                             |
 | `network-access`          | medium          | downloads or uploads (high for raw IP addresses)                                                                    |
 | `unpinned-package`        | medium          | `npx -y pkg`, `uvx pkg`, `pipx run`, `bunx`, `pnpm dlx` without an exact version                                    |
 | `hardcoded-secret`        | high            | GitHub, GitLab, Anthropic, OpenAI, AWS, Google, Slack and npm tokens; private keys                                  |

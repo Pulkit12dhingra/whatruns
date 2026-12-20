@@ -5,6 +5,7 @@ import { hiddenComment, invisibleText } from "./hidden-text.ts";
 import { remoteFetch } from "./network.ts";
 import { obfuscation } from "./obfuscation.ts";
 import { pipeToShell } from "./pipe-to-shell.ts";
+import { usesSudo } from "./privilege.ts";
 import { hardcodedSecret } from "./secrets.ts";
 import { unpinnedRunner } from "./unpinned.ts";
 
@@ -15,6 +16,7 @@ export const COMMAND_RULES: CommandRule[] = [
   obfuscation,
   destructive,
   persistence,
+  usesSudo,
   remoteFetch,
   unpinnedRunner,
   hardcodedSecret,

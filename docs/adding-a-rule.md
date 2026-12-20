@@ -10,8 +10,11 @@ There are three kinds of rules:
 
 ## A command rule
 
+This is a simplified version of the real `uses-sudo` rule in
+`src/rules/privilege.ts`:
+
 ```ts
-// src/rules/sudo.ts
+// src/rules/privilege.ts
 import type { CommandRule } from "../types.ts";
 
 export const sudo: CommandRule = {

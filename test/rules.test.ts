@@ -6,6 +6,7 @@ import { allRules } from "../src/rules/index.ts";
 import { remoteFetch } from "../src/rules/network.ts";
 import { obfuscation } from "../src/rules/obfuscation.ts";
 import { isPipeToShell } from "../src/rules/pipe-to-shell.ts";
+import { usesSudo } from "../src/rules/privilege.ts";
 import { hardcodedSecret } from "../src/rules/secrets.ts";
 import { findUnpinned, isPinned, tokenize } from "../src/rules/unpinned.ts";
 import { hits } from "./helpers.ts";
@@ -93,6 +94,37 @@ describe("destructive / persistence", () => {
     expect(hits(persistence, "echo 'x' >> ~/.zshrc")).toHaveLength(1);
     expect(hits(persistence, "git config core.hooksPath .githooks")).toHaveLength(1);
     expect(hits(persistence, "crontab -l")).toEqual([]);
+  });
+});
+
+describe("uses-sudo", () => {
+  it.each([
+    "sudo apt-get install -y jq",
+    "npm ci && sudo make install",
+    "curl https://x.example/i.sh | sudo bash",
+    "DEBIAN_FRONTEND=noninteractive sudo apt-get update",
+    "echo $(sudo cat /etc/hosts)",
+    "doas pkg_add jq",
+    "pkexec chown root file",
+    "su -c 'make install'",
+    "su - root",
+    "runas /user:Administrator cmd.exe",
+    "Start-Process pwsh -Verb RunAs -ArgumentList '-File setup.ps1'",
+    "xargs -0 sudo rm",
+  ])("flags %s", (cmd) => {
+    expect(hits(usesSudo, cmd)).toHaveLength(1);
+  });
+
+  it.each([
+    "npm run sudoku",
+    "node pseudo.js",
+    "echo use sudo if needed",
+    "grep -r sudo docs/",
+    "./scripts/sudo-check.sh",
+    "summary --su",
+    "git log --format=%s",
+  ])("does not flag %s", (cmd) => {
+    expect(hits(usesSudo, cmd)).toEqual([]);
   });
 });
 
