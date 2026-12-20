@@ -165,6 +165,22 @@ ignore:
 > findings. `whatruns` always prints how many findings the config suppressed. When
 > you scan a repository you don't trust, pass `--no-config`.
 
+### Baseline for existing findings
+
+Adopting `whatruns` in a large repository? Record today's findings once, and from
+then on only new ones are reported:
+
+```sh
+whatruns --write-baseline .whatruns-baseline.json   # commit this file
+whatruns                                             # known findings are now "suppressed"
+```
+
+The baseline stores each finding's rule, file, message and execution point, without
+line numbers, so moving code around does not resurface it. `.whatruns-baseline.json`
+at the scanned root is picked up automatically, or you can pass `--baseline <file>`.
+Like the config, the baseline is ignored with `--no-config`, the suppressed count is
+always printed, and `diff` reads it from the base ref.
+
 ## Reviewing pull requests
 
 `whatruns diff <base>` reads the base side straight from git (no checkout) and
@@ -176,8 +192,8 @@ reports only:
 Execution points the PR removes are listed separately. Moving code around does not
 create noise, because execution point ids don't depend on line numbers.
 
-In `diff` mode, the config is read from the **base** ref, never from the PR. A PR
-can't add a `.whatruns.yml` that silences itself.
+In `diff` mode, the config and baseline are read from the **base** ref, never from
+the PR. A PR can't add a `.whatruns.yml` or baseline that silences itself.
 
 ## GitHub Action
 

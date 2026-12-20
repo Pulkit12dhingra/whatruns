@@ -6,6 +6,13 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Baselines for gradual adoption: `--write-baseline <file>` records the current
+  findings, and later scans report them as suppressed. `.whatruns-baseline.json` is
+  loaded automatically (or pass `--baseline <file>`). It matches without line
+  numbers, is ignored with `--no-config`, and `diff` reads it from the base ref.
+
 ## [0.1.0] - 2026-12-20
 
 First public release.
