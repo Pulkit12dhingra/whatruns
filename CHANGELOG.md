@@ -8,6 +8,8 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- The `uses-sudo` rule flags commands that elevate privileges with `sudo`,
+  `doas`, `pkexec`, `runas` or `Start-Process -Verb RunAs`.
 - `github-actions` surface: AI agents in GitHub workflows become `on-ci`
   execution points (kind `ci-agent`). Adapters cover
   `anthropics/claude-code-action`, `claude-code-base-action`,
