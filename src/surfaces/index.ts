@@ -1,12 +1,17 @@
 import type { Surface } from "../types.ts";
 import { agentsMd } from "./agents-md.ts";
 import { claudeCode } from "./claude-code.ts";
+import { cline, roo } from "./cline.ts";
 import { codex } from "./codex.ts";
+import { continueDev } from "./continue.ts";
 import { copilot } from "./copilot.ts";
 import { cursor } from "./cursor.ts";
 import { devcontainer } from "./devcontainer.ts";
 import { geminiCli } from "./gemini-cli.ts";
 import { git } from "./git.ts";
+import { githubActions } from "./github-actions.ts";
+import { jetbrains } from "./jetbrains.ts";
+import { kiro } from "./kiro.ts";
 import { packages } from "./packages.ts";
 import { shellEnv } from "./shell-env.ts";
 import { vscode } from "./vscode.ts";
@@ -26,11 +31,17 @@ export const SURFACES: Surface[] = [
   copilot,
   windsurf,
   zed,
+  jetbrains,
+  kiro,
+  continueDev,
+  cline,
+  roo,
   agentsMd,
   devcontainer,
   shellEnv,
   packages,
   git,
+  githubActions,
 ];
 
 export function surfaceById(id: string): Surface | undefined {

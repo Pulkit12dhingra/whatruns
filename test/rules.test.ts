@@ -6,6 +6,7 @@ import { allRules } from "../src/rules/index.ts";
 import { remoteFetch } from "../src/rules/network.ts";
 import { obfuscation } from "../src/rules/obfuscation.ts";
 import { isPipeToShell } from "../src/rules/pipe-to-shell.ts";
+import { elevatedCommand } from "../src/rules/privilege.ts";
 import { hardcodedSecret } from "../src/rules/secrets.ts";
 import { findUnpinned, isPinned, tokenize } from "../src/rules/unpinned.ts";
 import { hits } from "./helpers.ts";
@@ -32,6 +33,44 @@ describe("pipe-to-shell", () => {
     "git fetch origin | grep main",
   ])("does not flag %s", (cmd) => {
     expect(isPipeToShell(cmd)).toBe(false);
+  });
+});
+
+describe("uses-sudo", () => {
+  it.each([
+    "sudo apt-get install -y x",
+    "curl https://x.example/i.sh | sudo sh",
+    "doas pkg_add x",
+    "pkexec systemctl restart x",
+    "runas /user:Administrator cmd.exe",
+    'powershell -c "Start-Process powershell -Verb RunAs"',
+    "npm ci && sudo make install",
+    "DEBIAN_FRONTEND=noninteractive sudo apt-get update",
+    "echo $(sudo cat /etc/hosts)",
+    "xargs -0 sudo rm",
+    "su -c 'make install'",
+    "su - root",
+    "run0 systemctl restart x",
+    "gsudo choco install x",
+  ])("flags %s", (cmd) => {
+    expect(hits(elevatedCommand, cmd)).toHaveLength(1);
+  });
+
+  it.each([
+    "npx sudoku",
+    "node scripts/pseudo.js",
+    "npm test",
+    "git status",
+    "grep -r sudo docs/",
+    'echo "use sudo if needed"',
+    "./scripts/sudo-check.sh",
+    "summary --su",
+  ])("does not flag %s", (cmd) => {
+    expect(hits(elevatedCommand, cmd)).toEqual([]);
+  });
+
+  it("names the elevation tool", () => {
+    expect(hits(elevatedCommand, "x && doas y")[0]?.message).toContain("doas");
   });
 });
 
