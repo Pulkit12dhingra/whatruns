@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "browser": { "command": "bunx", "args": ["browser-mcp@latest"] }
+  }
+}

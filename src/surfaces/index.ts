@@ -1,0 +1,38 @@
+import type { Surface } from "../types.ts";
+import { agentsMd } from "./agents-md.ts";
+import { claudeCode } from "./claude-code.ts";
+import { codex } from "./codex.ts";
+import { copilot } from "./copilot.ts";
+import { cursor } from "./cursor.ts";
+import { devcontainer } from "./devcontainer.ts";
+import { geminiCli } from "./gemini-cli.ts";
+import { git } from "./git.ts";
+import { packages } from "./packages.ts";
+import { shellEnv } from "./shell-env.ts";
+import { vscode } from "./vscode.ts";
+import { windsurf } from "./windsurf.ts";
+import { zed } from "./zed.ts";
+
+/**
+ * Every supported surface. To add a tool, create `src/surfaces/<tool>.ts`,
+ * export a `Surface`, and add it here. See docs/adding-a-surface.md.
+ */
+export const SURFACES: Surface[] = [
+  claudeCode,
+  cursor,
+  vscode,
+  geminiCli,
+  codex,
+  copilot,
+  windsurf,
+  zed,
+  agentsMd,
+  devcontainer,
+  shellEnv,
+  packages,
+  git,
+];
+
+export function surfaceById(id: string): Surface | undefined {
+  return SURFACES.find((s) => s.id === id);
+}

@@ -1,0 +1,49 @@
+name: New surface (tool support)
+description: Ask for support for a tool or config file that can run commands from a repository
+labels: ["surface", "enhancement"]
+body:
+  - type: input
+    id: tool
+    attributes:
+      label: Tool
+      placeholder: "e.g. Kiro, JetBrains, opencode, Continue"
+    validations:
+      required: true
+  - type: textarea
+    id: files
+    attributes:
+      label: Which files does it read from a project, and what can they execute?
+      description: Example config snippets help a lot.
+      render: json
+    validations:
+      required: true
+  - type: dropdown
+    id: trigger
+    attributes:
+      label: When does it run?
+      options:
+        - on-open (opening the folder)
+        - on-container (dev container lifecycle)
+        - on-enter (shell enters directory)
+        - on-session (agent session starts)
+        - on-agent-event (during the agent loop)
+        - on-command (user invokes a command)
+        - on-install (dependency install)
+        - on-git (git operations)
+        - on-ci (CI)
+        - in-context (loaded into agent instructions)
+        - not sure
+    validations:
+      required: true
+  - type: input
+    id: docs
+    attributes:
+      label: Link to documentation or source
+    validations:
+      required: true
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Contribution
+      options:
+        - label: I'd like to implement this myself (see docs/adding-a-surface.md)

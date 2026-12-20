@@ -1,0 +1,5 @@
+# whatruns scans itself in CI. The fixtures are malicious on purpose.
+failOn: medium
+ignore:
+  - path: test/fixtures/**
+    reason: deliberately malicious test fixtures

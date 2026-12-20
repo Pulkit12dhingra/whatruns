@@ -1,0 +1,5 @@
+description = "Review the current diff"
+prompt = """
+Review this diff:
+!{git diff --staged}
+"""

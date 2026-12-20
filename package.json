@@ -1,0 +1,74 @@
+{
+  "name": "whatruns",
+  "version": "0.1.0",
+  "description": "Know what executes before you click \"Trust this folder\". Maps every command a repo can make your AI coding agent, editor, or toolchain run — offline.",
+  "keywords": [
+    "security",
+    "ai-agents",
+    "claude-code",
+    "cursor",
+    "mcp",
+    "vscode",
+    "devcontainer",
+    "supply-chain",
+    "prompt-injection",
+    "static-analysis",
+    "sarif",
+    "cli"
+  ],
+  "homepage": "https://github.com/gopal-gautam/whatruns#readme",
+  "bugs": {
+    "url": "https://github.com/gopal-gautam/whatruns/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gopal-gautam/whatruns.git"
+  },
+  "license": "MIT",
+  "author": "Gopal Gautam",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "whatruns": "./dist/bin.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepare": "npm run build",
+    "dev": "node src/bin.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "npm run typecheck && npm run lint && npm test",
+    "selfscan": "node dist/bin.js ."
+  },
+  "dependencies": {
+    "jsonc-parser": "^3.3.1",
+    "picomatch": "^4.0.7",
+    "smol-toml": "^1.9.1",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.11",
+    "@types/node": "^26.6.12",
+    "@types/picomatch": "^4.0.3",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

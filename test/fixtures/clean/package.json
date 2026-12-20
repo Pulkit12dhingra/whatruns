@@ -1,0 +1,10 @@
+{
+  "name": "clean-fixture",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "prepare": "husky"
+  }
+}

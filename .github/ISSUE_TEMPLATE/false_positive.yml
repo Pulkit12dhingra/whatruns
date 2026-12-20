@@ -1,0 +1,24 @@
+name: False positive
+description: whatruns flagged something that is safe
+labels: ["false-positive", "rule"]
+body:
+  - type: input
+    id: rule
+    attributes:
+      label: Rule id
+      placeholder: "e.g. network-access"
+    validations:
+      required: true
+  - type: textarea
+    id: input
+    attributes:
+      label: The command or file content that triggered it
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why is it safe?
+    validations:
+      required: true

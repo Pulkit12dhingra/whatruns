@@ -1,0 +1,39 @@
+name: Bug report
+description: whatruns crashed, printed something wrong, or behaved unexpectedly
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. **If whatruns misses something dangerous, or can be tricked into hiding it, please report it privately instead** (see SECURITY.md).
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Include the command you ran and the output.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproduction
+      description: The smallest file tree that reproduces it, e.g. the contents of one `.vscode/tasks.json`.
+  - type: input
+    id: version
+    attributes:
+      label: whatruns version
+      placeholder: "whatruns --version"
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: OS and Node.js version
+      placeholder: "macOS 15, Node 24.1"

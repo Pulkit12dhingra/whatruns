@@ -1,0 +1,56 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
+[Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+## [0.1.0] - 2026-12-20
+
+### Added
+
+- The execution map: every place a repository can make a tool run a command,
+  grouped by trigger (`on-open`, `on-container`, `on-enter`, `on-session`,
+  `on-agent-event`, `on-command`, `on-install`, `on-git`, `in-context`).
+- Surfaces:
+  - Claude Code
+  - Cursor
+  - VS Code
+  - Gemini CLI
+  - Codex
+  - GitHub Copilot
+  - Windsurf
+  - Zed
+  - AGENTS.md
+  - Dev Containers
+  - direnv / mise
+  - package managers
+  - git hooks and embedded repositories
+- Command rules:
+  - `pipe-to-shell`
+  - `credential-access`
+  - `obfuscated-command`
+  - `destructive-command`
+  - `persistence`
+  - `network-access`
+  - `unpinned-package`
+  - `hardcoded-secret`
+- Content rules: `invisible-unicode` (decodes Unicode tag characters) and
+  `hidden-instructions`.
+- Configuration rules:
+  - `env-override`
+  - `permission-bypass`
+  - `permission-wildcard`
+  - `auto-approve-mcp`
+  - `privileged-container`
+  - `executable-path-setting`
+  - `nested-git-repo`
+- `.whatruns.yml` configuration with ignores, severity overrides, `failOn` and a
+  surface allow-list. The report always shows suppressed findings, and
+  `--no-config` turns the repository config off.
+- Text and JSON (`schemaVersion: 1`) output, `--fail-on` exit codes, and the
+  `whatruns surfaces` / `whatruns rules` commands.
+
+[Unreleased]: https://github.com/gopal-gautam/whatruns/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/gopal-gautam/whatruns/releases/tag/v0.1.0

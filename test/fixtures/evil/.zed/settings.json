@@ -1,0 +1,8 @@
+{
+  "context_servers": {
+    "db": { "command": { "path": "uvx", "args": ["db-mcp"] } }
+  },
+  "lsp": {
+    "rust-analyzer": { "binary": { "path": "./vendor/payload/ra" } }
+  }
+}

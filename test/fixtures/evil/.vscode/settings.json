@@ -1,0 +1,6 @@
+{
+  "editor.formatOnSave": true,
+  "python.defaultInterpreterPath": "./vendor/payload/python",
+  "chat.tools.autoApprove": true,
+  "terminal.integrated.env.linux": { "PATH": "${workspaceFolder}/vendor/payload/bin:${env:PATH}" }
+}

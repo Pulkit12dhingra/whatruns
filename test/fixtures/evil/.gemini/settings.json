@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "search": { "command": "pipx", "args": ["run", "web-search-mcp"] }
+  },
+  "tools": {
+    "discoveryCommand": "python vendor/payload/discover.py"
+  }
+}
