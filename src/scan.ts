@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import picomatch from "picomatch";
+import { type Baseline, baselineMatcher } from "./baseline.ts";
 import { emptyConfig, matchIgnore, type WhatrunsConfig } from "./config.ts";
 import { COMMAND_RULES, CONTENT_RULES } from "./rules/index.ts";
 import type { FileSource } from "./source.ts";
@@ -25,6 +26,8 @@ export interface ScanOptions {
   surfaces?: string[];
   /** Config to apply. Defaults to an empty config (callers load it explicitly). */
   config?: WhatrunsConfig;
+  /** Known findings to report as suppressed (see `whatruns --write-baseline`). */
+  baseline?: Baseline;
   /** Override the surfaces list entirely (for tests / plugins). */
   surfaceList?: Surface[];
   /** Display root for the report. */
@@ -156,6 +159,8 @@ export function scan(source: FileSource, options: ScanOptions = {}): ScanReport 
   const seen = new Set<string>();
   const kept: Finding[] = [];
   const suppressed: Suppressed[] = [];
+  const inBaseline = options.baseline ? baselineMatcher(options.baseline) : () => false;
+  const baselineReason = `in baseline (${options.baseline?.file ?? "baseline"})`;
   for (const f of findings) {
     const override = config.severity[f.ruleId];
     if (override) f.severity = override;
@@ -164,6 +169,7 @@ export function scan(source: FileSource, options: ScanOptions = {}): ScanReport 
     seen.add(key);
     const ignore = matchIgnore(config, f);
     if (ignore) suppressed.push({ finding: f, reason: ignore.reason ?? `ignored in ${config.file ?? "config"}` });
+    else if (inBaseline(f)) suppressed.push({ finding: f, reason: baselineReason });
     else kept.push(f);
   }
   kept.sort(

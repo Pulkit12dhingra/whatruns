@@ -173,7 +173,7 @@ export function renderText(report: ScanReport, opts: TextOptions): string {
   if (report.suppressed.length) {
     out.push(
       c.yellow(
-        `${report.suppressed.length} finding(s) suppressed by repository config — scanning someone else's repo? use --no-config`,
+        `${report.suppressed.length} finding(s) suppressed by repository config or baseline — scanning someone else's repo? use --no-config`,
       ),
     );
   }
